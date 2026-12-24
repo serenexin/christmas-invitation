@@ -1,0 +1,6 @@
+# Painted illustrations: kept in git, skipped by text search (binary, never hand-edited).
+img/
+img/*.jpg
+# Music the page plays: same reason.
+audio/
+audio/*.mp3

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" class="is-sealed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>You're invited to Christmas Hot Pot Night</title>
+  <meta name="description" content="Tap to open your invitation and tell us what goes in the pots.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f3d2b">
+  <meta property="og:title" content="You're invited to Christmas Hot Pot Night">
+  <meta property="og:description" content="Tap to open your invitation and tell us what goes in the pots.">
+  <meta property="og:image" content="/img/hero.jpg">
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="img/envelope.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+<div class="cover" id="cover" role="button" tabindex="0" aria-label="Tap the bow to open your invitation">
+  <div class="cover__stage">
+    <div class="flap flap--bottom"><i class="flap__front"></i><i class="flap__back"></i></div>
+    <div class="flap flap--left"><i class="flap__front"></i><i class="flap__back"></i></div>
+    <div class="flap flap--right"><i class="flap__front"></i><i class="flap__back"></i></div>
+    <div class="flap flap--top"><i class="flap__front"></i><i class="flap__back"></i></div>
+  </div>
+  <i class="ribbon ribbon--left"></i><i class="ribbon ribbon--right"></i>
+  <i class="ribbon ribbon--up"></i><i class="ribbon ribbon--down"></i>
+  <svg class="bow" viewBox="0 0 260 230" aria-hidden="true">
+    <defs>
+      <linearGradient id="satin" x1="0" y1="0" x2=".25" y2="1">
+        <stop offset="0" stop-color="#d9485c"/><stop offset=".28" stop-color="#b41d33"/>
+        <stop offset=".5" stop-color="#e06273"/><stop offset=".68" stop-color="#a3162a"/><stop offset="1" stop-color="#700c1b"/>
+      </linearGradient>
+      <linearGradient id="hollow" x1="0" y1="0" x2="1" y2=".3">
+        <stop offset="0" stop-color="#8e1124"/><stop offset="1" stop-color="#48060f"/>
+      </linearGradient>
+      <linearGradient id="tail" x1="0" y1="0" x2="1" y2=".35">
+        <stop offset="0" stop-color="#7b0e1e"/><stop offset=".35" stop-color="#c22c41"/>
+        <stop offset=".6" stop-color="#d9485c"/><stop offset="1" stop-color="#8a1022"/>
+      </linearGradient>
+      <radialGradient id="knot" cx=".4" cy=".3" r=".8">
+        <stop offset="0" stop-color="#e57482"/><stop offset=".45" stop-color="#b41d33"/><stop offset="1" stop-color="#6a0b19"/>
+      </radialGradient>
+      <g id="half">
+        <path d="M130 92C112 52 62 14 28 28C2 40 4 104 24 124C44 142 98 118 130 92Z" fill="url(#satin)"/>
+        <path d="M118 90C96 68 58 50 40 58C26 68 28 98 40 106C58 114 94 102 118 90Z" fill="url(#hollow)"/>
+        <path d="M118 90C98 84 66 80 34 88C66 88 96 92 118 90Z" fill="#d9485c" opacity=".35"/>
+        <path d="M124 84C104 56 70 34 40 32M124 98C100 114 62 128 36 124" fill="none" stroke="#f3a0aa" stroke-width="1.4" opacity=".55" stroke-linecap="round"/>
+        <path d="M126 88C108 66 84 50 62 44M126 95C108 106 86 114 66 117" fill="none" stroke="#5c0916" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>
+      </g>
+      <g id="end">
+        <path d="M122 100C112 136 88 164 62 204L84 198L98 216C118 176 136 142 140 104Z" fill="url(#tail)"/>
+        <path d="M128 112C120 144 104 172 88 194" fill="none" stroke="#5c0916" stroke-width="1.6" opacity=".4" stroke-linecap="round"/>
+      </g>
+    </defs>
+    <g class="bow__tail bow__tail--l"><use href="#end"/></g>
+    <g class="bow__tail bow__tail--r"><use href="#end" transform="translate(260 0) scale(-1 1)"/></g>
+    <g class="bow__loop bow__loop--l"><use href="#half"/></g>
+    <g class="bow__loop bow__loop--r"><use href="#half" transform="translate(260 0) scale(-1 1)"/></g>
+    <g class="bow__knot">
+      <path d="M112 76C122 70 140 70 149 76C155 88 154 102 148 112C138 117 122 117 113 111C106 100 106 88 112 76Z" fill="url(#knot)"/>
+      <path d="M121 78C117 90 118 102 123 111M139 77C143 89 142 101 137 112" fill="none" stroke="#5c0916" stroke-width="1.5" opacity=".45" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <i class="cover__glow"></i>
+  <span class="seal">Tap<br>the bow</span>
+</div>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<button type="button" class="music" id="music" hidden>🎵</button>
+
+<main id="page" inert>
+
+  <section class="hero painting painting--hero">
+    <img src="img/hero.jpg" alt="" width="1024" height="1536">
+    <div class="hero__text">
+      <p class="script">You're invited to</p>
+      <h1 tabindex="-1" data-event="title">Christmas Hot Pot Night</h1>
+      <p class="smallcaps">at <span data-event="host">Alex</span>'s new home</p>
+      <dl class="facts">
+        <div><dt class="sr">Date</dt><dd data-event="dateLabel"></dd></div>
+        <div><dt class="sr">Time</dt><dd data-event="timeLabel"></dd></div>
+        <div><dt class="sr">Place</dt><dd data-event="venue"></dd></div>
+      </dl>
+    </div>
+    <a class="cue" href="#count" aria-label="Keep reading"></a>
+  </section>
+
+  <section class="count" id="count">
+    <div class="painting painting--wreath">
+      <img src="img/wreath.jpg" alt="" width="1024" height="1024" loading="lazy">
+      <div class="clock" role="timer" aria-live="off">
+        <p class="clock__days"><b data-clock="days">0</b><span data-clock-label="days">days</span></p>
+        <p class="clock__rest">
+          <span><b data-clock="hours">00</b>hrs</span><span><b data-clock="minutes">00</b>min</span><span><b data-clock="seconds">00</b>sec</span>
+        </p>
+        <p class="clock__now" hidden>It's hot pot time</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet dress">
+    <h2>Dress code</h2>
+    <svg width="0" height="0" aria-hidden="true" class="defs">
+      <defs>
+        <radialGradient id="shine" cx=".34" cy=".28" r=".85">
+          <stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".22" stop-color="#fff" stop-opacity=".2"/>
+          <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#140a06" stop-opacity=".5"/>
+        </radialGradient>
+        <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#8d6c2f"/><stop offset=".4" stop-color="#f0d99b"/><stop offset="1" stop-color="#94712f"/></linearGradient>
+        <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="3" seed="4" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".09 .02" numOctaves="2" seed="9"/>
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 1.3 -.66"/>
+          <feComposite in2="d" operator="in" result="s"/>
+          <feMerge><feMergeNode in="d"/><feMergeNode in="s"/></feMerge>
+        </filter>
+        <g id="bauble">
+          <path d="M60 0V26" stroke="#c9a45c" stroke-width="1.5"/>
+          <g filter="url(#brush)">
+            <circle cx="60" cy="88" r="46" fill="currentColor"/><circle cx="60" cy="88" r="46" fill="url(#shine)"/>
+            <path d="M16 80Q60 104 104 80M15 92Q60 117 105 92" fill="none" stroke="#c9a45c" stroke-width="2.5"/>
+            <rect x="50" y="30" width="20" height="15" rx="3" fill="url(#cap)"/>
+          </g>
+        </g>
+      </defs>
+    </svg>
+    <ul class="baubles">
+      <li class="bauble--red"><svg viewBox="0 0 120 144" aria-hidden="true"><use href="#bauble"/></svg>Red</li>
+      <li class="bauble--white"><svg viewBox="0 0 120 144" aria-hidden="true"><use href="#bauble"/></svg>White</li>
+      <li class="bauble--green"><svg viewBox="0 0 120 144" aria-hidden="true"><use href="#bauble"/></svg>Green</li>
+    </ul>
+    <p class="lead">Come as a candy cane, a snowman or a Christmas tree. Mix and match is welcome.</p>
+    <p class="lead">Got a Santa hat, reindeer antlers or any Christmas decoration? Bring it along.</p>
+  </section>
+
+  <section class="sheet deco">
+    <h2>Decorate the tree</h2>
+    <p class="lead" id="tree-count" aria-live="polite">Tap the tree to hang something on it.</p>
+    <div class="tree" id="tree" role="img" aria-label="A Christmas tree you can decorate by tapping">
+      <svg viewBox="0 0 300 380" aria-hidden="true">
+        <rect x="134" y="318" width="32" height="46" rx="4" fill="#6d411f"/>
+        <g filter="url(#brush)">
+          <path d="M150 52L62 172H238Z" fill="#2f6b45"/>
+          <path d="M150 118L40 252H260Z" fill="#285c3b"/>
+          <path d="M150 190L18 330H282Z" fill="#1f4a30"/>
+        </g>
+        <path class="tree__star" d="M150 8l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z"/>
+      </svg>
+    </div>
+    <button type="button" class="textbtn" id="tree-clear" hidden>Start over</button>
+  </section>
+
+  <section class="soups">
+    <h2>Two soups, two pots</h2>
+    <div class="painting painting--pot"><img src="img/hotpot.jpg" alt="Two hot pots, one for each soup" width="1024" height="1024" loading="lazy"></div>
+    <div class="soups__pair">
+      <div><h3>Haidilao Mushroom</h3><p>Deep, earthy and dangerously sippable.</p></div>
+      <div><h3>Garden Vegetable</h3><p>Light, sweet and kind to everyone.</p></div>
+    </div>
+  </section>
+
+  <section class="sheet table">
+    <h2>Already on the table</h2>
+    <ul class="tags">
+      <li><span aria-hidden="true">🍢</span>Seafood tofu</li>
+      <li><span aria-hidden="true">🌭</span>Sausage</li>
+      <li><span aria-hidden="true">🥢</span>Fuchuk</li>
+    </ul>
+    <p class="lead">Everything else is up to you. Write it on the board below.</p>
+  </section>
+
+  <section class="sheet board" id="board">
+    <h2>What do you want in the pots?</h2>
+    <p class="lead">Here is what we have so far. Add what you want to the list.</p>
+
+    <div class="whiteboard">
+      <ol class="magnets" id="magnets" aria-live="polite"></ol>
+      <form id="write" novalidate>
+        <div class="marker">
+          <input type="text" id="add-text" maxlength="30" placeholder="Write here" enterkeyhint="done" autocomplete="off" aria-label="Write what you want in the pots">
+          <button type="submit">Add</button>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+        <div class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      </form>
+      <div class="whiteboard__tray" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <footer class="home">
+    <div class="painting painting--home"><img src="img/home.jpg" alt="" width="1536" height="1024" loading="lazy"></div>
+    <h2 data-event="venue"></h2>
+    <p class="lead">Bring yourself and an empty stomach.</p>
+    <a class="btn btn--line" data-maps target="_blank" rel="noopener">Open in Google Maps</a>
+    <p class="made">Made with love by <span data-event="host">Alex</span></p>
+    <p class="credit">Music: "Jingle Bells Calm" by Kevin MacLeod (incompetech.com), CC BY 4.0</p>
+  </footer>
+</main>
+</body>
+</html>

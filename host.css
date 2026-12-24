@@ -1,0 +1,23 @@
+body { max-width: 1100px; margin: 0 auto; padding: 36px 20px 60px; background: #f7f0e3; color: #2a2420; font: 500 1.2rem/1.4 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
+[hidden] { display: none !important; }
+h1, h2 { margin: 0; color: #1f3d2b; font-weight: 500; line-height: 1.05; }
+h1 { font-size: 3rem; }
+h2 { margin: 44px 0 12px; font-size: 2rem; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.totals { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 20px 0 26px; }
+.totals b { display: block; color: #a3162a; font-size: 3rem; font-weight: 500; line-height: 1; }
+button { min-height: 50px; padding: 8px 26px 11px; border: 0; border-radius: 99px; background: #a3162a; color: #fffaf0; font: inherit; font-size: 1.25rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.shop { columns: 2 240px; column-gap: 40px; }
+.shop li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(150, 114, 48, .4); break-inside: avoid; }
+.shop b { color: #a3162a; }
+.scroll { overflow-x: auto; }
+table { width: 100%; min-width: 860px; border-collapse: collapse; text-align: left; line-height: 1.25; }
+th { color: #1f3d2b; font-weight: 600; }
+th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid rgba(150, 114, 48, .4); vertical-align: top; overflow-wrap: break-word; max-width: 260px; }
+th { white-space: nowrap; }
+td:nth-child(5) { min-width: 180px; }
+
+.shop li { align-items: center; gap: 10px; }
+.shop li span { flex: 1; }
+.shop button { min-height: 40px; padding: 4px 14px; border: 1px solid #1e6a3a; border-radius: 99px; background: #fff; color: #1e6a3a; font: inherit; cursor: pointer; }
+.shop button.is-bought { background: #1e6a3a; color: #fff; }

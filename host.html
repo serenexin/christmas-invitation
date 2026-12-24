@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guest list</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="host.css">
+  <script type="module" src="host.js"></script>
+</head>
+<body>
+  <h1>Guest list</h1>
+  <p id="note" role="status">Loading.</p>
+  <div id="list" hidden>
+    <ul class="totals" id="totals"></ul>
+    <button type="button" id="copy">Copy as text</button>
+    <h2>Shopping list</h2>
+    <ol class="shop" id="shop"></ol>
+    <h2>Everyone</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Name</th><th>Coming</th><th>People</th><th>Soup</th><th>Wants</th><th>Does not eat</th><th>Replied</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</body>
+</html>
