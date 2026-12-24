@@ -51,8 +51,14 @@ const wanted = () => {
 export function setupMusic() {
   const button = document.getElementById('music');
   const player = new Audio();
-  player.preload = 'none';
+  // Both files are fetched while the envelope is still sealed, so the tap is heard at once.
+  player.preload = 'auto';
   player.volume = 0.7;
+  player.src = OPENING;
+  const warm = new Audio();
+  warm.preload = 'auto';
+  warm.src = SONG;
+  let started = false;
 
   const put = (src, loop) => {
     player.src = src;
@@ -62,7 +68,7 @@ export function setupMusic() {
   const song = () => {
     if (player.loop) return;
     put(SONG, true);
-    player.play().catch(() => {});
+    if (started && wanted()) player.play().catch(() => {});
   };
   player.addEventListener('ended', song);
   // No fanfare file in the folder? Go straight to the song.
@@ -88,8 +94,8 @@ export function setupMusic() {
   return {
     // Called from the tap that opens the envelope, which is what lets a browser play sound.
     start() {
+      started = true;
       button.hidden = false;
-      put(OPENING, false);
       if (wanted()) player.play().catch(() => {});
       show();
     },
